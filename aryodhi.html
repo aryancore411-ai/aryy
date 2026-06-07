@@ -1,0 +1,283 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>She Was The One ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Georgia, serif;
+    background: linear-gradient(to bottom,#050816,#111827,#1e293b);
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+/* Stars */
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.2;}
+    to{opacity:1;}
+}
+
+/* Moon */
+.moon{
+    position:absolute;
+    top:60px;
+    right:100px;
+    width:120px;
+    height:120px;
+    background:white;
+    border-radius:50%;
+    box-shadow:0 0 60px white;
+}
+
+/* Shooting stars */
+.shooting{
+    position:absolute;
+    width:150px;
+    height:2px;
+    background:linear-gradient(90deg,white,transparent);
+    animation:shoot 4s linear infinite;
+}
+
+@keyframes shoot{
+    from{
+        top:-50px;
+        left:-200px;
+        transform:rotate(25deg);
+    }
+    to{
+        top:100%;
+        left:100%;
+    }
+}
+
+/* Glass Card */
+.card{
+    width:90%;
+    max-width:850px;
+    padding:40px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.2);
+    backdrop-filter:blur(20px);
+    border-radius:25px;
+    text-align:center;
+    animation:fadeUp 2s;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:30px;
+    color:#ffb6c1;
+}
+
+#line{
+    font-size:1.4rem;
+    line-height:2.3rem;
+    min-height:200px;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:float 7s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:1;
+    }
+}
+
+@media(max-width:768px){
+    h1{
+        font-size:2rem;
+    }
+
+    #line{
+        font-size:1rem;
+        line-height:1.8rem;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="moon"></div>
+
+<div class="shooting"></div>
+
+<div class="card">
+<h1>She Was The One ❤️</h1>
+
+<div id="line"></div>
+
+</div>
+
+<script>
+
+// Create stars
+for(let i=0;i<150;i++){
+    let star=document.createElement("div");
+    star.className="star";
+
+    star.style.top=Math.random()*100+"%";
+    star.style.left=Math.random()*100+"%";
+    star.style.animationDuration=(2+Math.random()*4)+"s";
+
+    document.querySelector(".stars").appendChild(star);
+}
+
+// Floating hearts
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },7000);
+
+},500);
+
+
+// Typewriter lines
+const lines=[
+
+"She was the one I always wished for.",
+"She was the one I dreamed of.",
+"She was the one my heart longed for.",
+"She was the one who made me better.",
+"She was the one who made life feel beautiful.",
+"She was the forever I imagined.",
+
+"",
+"She was the calm in my chaos.",
+"She was the smile behind my happiest moments.",
+"She was the reason ordinary days felt special.",
+"She was the comfort my soul had been searching for.",
+"She was the chapter I never wanted to end.",
+
+"",
+"And even if time changes everything...",
+"Even if memories fade and people leave...",
+"There will always be a part of me...",
+"That remembers her as the one.",
+
+"",
+"Because she wasn't just someone I loved...",
+"",
+"She was the one ❤️"
+
+];
+
+let lineIndex=0;
+let charIndex=0;
+
+const text=document.getElementById("line");
+
+function typeWriter(){
+
+if(lineIndex<lines.length){
+
+if(charIndex<lines[lineIndex].length){
+
+text.innerHTML+=lines[lineIndex].charAt(charIndex);
+
+charIndex++;
+
+setTimeout(typeWriter,50);
+
+}else{
+
+text.innerHTML+="<br>";
+
+lineIndex++;
+charIndex=0;
+
+setTimeout(typeWriter,1000);
+
+}
+
+}
+
+}
+
+typeWriter();
+
+
+// Cursor hearts
+document.addEventListener("mousemove",e=>{
+
+let h=document.createElement("div");
+
+h.innerHTML="💖";
+
+h.style.position="absolute";
+h.style.left=e.pageX+"px";
+h.style.top=e.pageY+"px";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},500);
+
+});
+
+</script>
+
+</body>
+</html>
+```
